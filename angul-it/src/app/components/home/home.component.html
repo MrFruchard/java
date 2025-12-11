@@ -1,0 +1,48 @@
+<div class="home-container">
+  <div class="hero-section">
+    <h1 class="title">Angul-It</h1>
+    <p class="subtitle">Multi-Stage Captcha Challenge</p>
+
+    <div class="description">
+      <p>Prove you're human by completing our series of challenges!</p>
+      <ul>
+        <li>Multiple challenge types</li>
+        <li>Progress is automatically saved</li>
+        <li>Navigate back and forth between stages</li>
+      </ul>
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-primary" (click)="startNewChallenge()">
+        Start New Challenge
+      </button>
+
+      <button
+        *ngIf="hasExistingProgress"
+        class="btn btn-secondary"
+        (click)="continueChallenge()">
+        Continue Previous Challenge
+      </button>
+    </div>
+  </div>
+
+  <div class="features">
+    <div class="feature-card">
+      <div class="feature-icon">🖼️</div>
+      <h3>Image Selection</h3>
+      <p>Identify specific objects in image grids</p>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon">🔢</div>
+      <h3>Math Problems</h3>
+      <p>Solve simple arithmetic challenges</p>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon">✍️</div>
+      <h3>Text Recognition</h3>
+      <p>Type the text you see correctly</p>
+    </div>
+  </div>
+</div>

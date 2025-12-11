@@ -1,0 +1,80 @@
+<div class="captcha-container" *ngIf="currentChallenge && currentProgress">
+  <!-- Progress Bar -->
+  <div class="progress-section">
+    <div class="progress-text">
+      Challenge {{ currentProgress.currentStage }} of {{ currentProgress.totalStages }}
+    </div>
+    <div class="progress-bar">
+      <div class="progress-fill" [style.width.%]="getProgressPercentage()"></div>
+    </div>
+  </div>
+
+  <!-- Challenge Card -->
+  <div class="challenge-card">
+    <h2 class="challenge-title">{{ currentChallenge.instruction }}</h2>
+
+    <!-- Image Selection Challenge -->
+    <div *ngIf="currentChallenge.type === ChallengeType.IMAGE_SELECTION" class="image-grid">
+      <div
+        *ngFor="let image of currentChallenge.images; let i = index"
+        class="image-cell"
+        [class.selected]="isImageSelected(i)"
+        (click)="toggleImageSelection(i)">
+        <div class="image-placeholder">
+          <span class="image-label">{{ image }}</span>
+        </div>
+        <div class="selection-indicator" *ngIf="isImageSelected(i)">✓</div>
+      </div>
+    </div>
+
+    <!-- Math Problem Challenge -->
+    <div *ngIf="currentChallenge.type === ChallengeType.MATH_PROBLEM" class="math-challenge">
+      <div class="math-problem">
+        {{ currentChallenge.mathProblem }} = ?
+      </div>
+      <input
+        type="text"
+        [(ngModel)]="textAnswer"
+        class="text-input"
+        placeholder="Enter your answer"
+        (keyup.enter)="submitAnswer()" />
+    </div>
+
+    <!-- Text Input Challenge -->
+    <div *ngIf="currentChallenge.type === ChallengeType.TEXT_INPUT" class="text-challenge">
+      <div class="text-display">
+        {{ currentChallenge.expectedText }}
+      </div>
+      <input
+        type="text"
+        [(ngModel)]="textAnswer"
+        class="text-input"
+        placeholder="Type the text above"
+        (keyup.enter)="submitAnswer()" />
+    </div>
+
+    <!-- Error Message -->
+    <div *ngIf="showError" class="message error-message">
+      {{ errorMessage }}
+    </div>
+
+    <!-- Success Message -->
+    <div *ngIf="showSuccess" class="message success-message">
+      Correct! Moving to next challenge...
+    </div>
+
+    <!-- Actions -->
+    <div class="actions">
+      <button
+        class="btn btn-secondary"
+        [disabled]="!canGoBack()"
+        (click)="moveToPreviousStage()">
+        ← Previous
+      </button>
+
+      <button class="btn btn-primary" (click)="submitAnswer()">
+        Submit Answer
+      </button>
+    </div>
+  </div>
+</div>

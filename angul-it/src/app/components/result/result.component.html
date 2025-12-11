@@ -1,0 +1,58 @@
+<div class="result-container" *ngIf="progress">
+  <div class="result-card">
+    <h1 class="result-title">Challenge Complete!</h1>
+
+    <div class="performance-badge" [ngClass]="getPerformanceClass()">
+      <div class="score">{{ successRate | number:'1.0-0' }}%</div>
+      <div class="score-label">Success Rate</div>
+    </div>
+
+    <p class="performance-message">
+      {{ getPerformanceMessage() }}
+    </p>
+
+    <div class="stats-section">
+      <div class="stat-card">
+        <div class="stat-value">{{ totalChallenges }}</div>
+        <div class="stat-label">Total Challenges</div>
+      </div>
+
+      <div class="stat-card success">
+        <div class="stat-value">{{ successfulChallenges }}</div>
+        <div class="stat-label">Successful</div>
+      </div>
+
+      <div class="stat-card failed">
+        <div class="stat-value">{{ totalChallenges - successfulChallenges }}</div>
+        <div class="stat-label">Failed Attempts</div>
+      </div>
+    </div>
+
+    <div class="results-detail">
+      <h3>Challenge Results</h3>
+      <div class="results-list">
+        <div
+          *ngFor="let result of progress.results; let i = index"
+          class="result-item"
+          [class.success]="result.success"
+          [class.failed]="!result.success">
+          <span class="result-number">Challenge {{ i + 1 }}</span>
+          <span class="result-status">
+            {{ result.success ? '✓ Passed' : '✗ Failed' }}
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div class="session-info">
+      <p><strong>Session ID:</strong> {{ progress.sessionId }}</p>
+      <p><strong>Completed:</strong> {{ progress.results[progress.results.length - 1]?.timestamp | date:'medium' }}</p>
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-primary" (click)="restartChallenge()">
+        Start New Challenge
+      </button>
+    </div>
+  </div>
+</div>
